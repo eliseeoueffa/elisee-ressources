@@ -272,15 +272,15 @@ Collect these in priority order. Even one real number in the Itaja card will cha
 
 ## 8. Visual direction (implemented)
 
-- **Palette:**
+- **Palette:** beige and burgundy, the colors of the original site (replaces the green direction from the prompt, at your request).
 
   | Role | Color |
   |---|---|
-  | Background | `#E9EFE8` |
-  | Text | `#111813` |
-  | Accent | `#78C58A` (buttons, dots, marquee) |
-  | Cards | `#FFFFFF` |
-  | Small accent text | `#2F7A45` (for readable contrast on white) |
+  | Background | `#EFE7DA` beige |
+  | Cards | `#FBF7F0` paper |
+  | Text | `#241A1C` |
+  | Accent | `#6E1E2B` burgundy (buttons, dots, marquee, "BUILDER", contact card) |
+  | Soft accent | `#F1DDDF` rose (tags, highlights) |
 
 - **Type:** Space Grotesk for the giant name, headings and statements. Inter for body text.
 - **Layout:** asymmetric. The giant name and role are fixed on the left, the portrait is fixed on the right, and the cards in the central column scroll over them.

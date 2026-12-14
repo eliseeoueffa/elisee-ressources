@@ -1,12 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import KitForm from '../components/KitForm.astro';
 import { site } from '../config';
 import { hero, about, featured, projects, experience, expertise, tools, education, contact } from '../content/portfolio';
 
-const ressources = (await getCollection('ressources', ({ data }) => data.published))
-  .sort((a, b) => a.data.order - b.data.order);
 const channels = [
   site.email && { label: site.email, href: `mailto:${site.email}` },
   { label: 'LinkedIn', href: site.links.linkedin },
@@ -168,20 +164,7 @@ const channels = [
   <section id="resources" class="panel panel--num" aria-labelledby="t-res">
     <h2 class="panel__title" id="t-res">Free resources</h2>
     <div class="panel__body">
-      <p>I share the AI skills and tools I use, for free. <span class="muted">In French.</span></p>
-      <ul class="res" lang="fr">
-        {ressources.map((r) => (
-          <li>
-            <a href={`/ressources/${r.id}/`} data-umami-event={`Voir : ${r.id}`}>
-              <span class="tagline">{r.data.type} · Gratuit</span>
-              <span class="res__title">{r.data.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div lang="fr">
-        <KitForm formId={site.kitNewsletterFormId} variant="newsletter" event="Newsletter" buttonLabel="Je m’inscris" />
-      </div>
+      <p class="muted">Coming soon.</p>
     </div>
   </section>
 

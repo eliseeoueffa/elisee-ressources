@@ -140,7 +140,7 @@ Copy is in section 4.
 
 ### 07 — Free resources
 
-*I share the AI skills and tools I use, for free. In French.* This is followed by the resource list and the newsletter form.
+Empty for now, at your request: the card shows only *Coming soon.* The resource pages (`/ressources/...`) still exist but are no longer linked from the home page.
 
 ### 08 — Let's talk
 

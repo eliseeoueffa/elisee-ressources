@@ -20,7 +20,7 @@ Ta photo est `public/elisee.jpg`. Pour la changer, remplace ce fichier par une a
 2. Modifie les textes entre guillemets : titre, texte de la carte, introduction, ce que la personne obtient, les étapes, l’exemple.
 3. Mets `order` pour choisir sa place sur l’accueil (1 = en premier).
 4. Colle l’identifiant de son formulaire Kit dans `kitFormId`.
-5. Enregistre. Si tu le fais sur GitHub, le site se met à jour tout seul en une ou deux minutes.
+5. Enregistre, puis republie le site (voir « Mettre en ligne »).
 
 Pour cacher une ressource sans la supprimer, ajoute la ligne `published: false`.
 L’encadré « À savoir » (`note`) et l’exemple (`example`) sont facultatifs : supprime ces lignes si tu n’en veux pas.
@@ -44,13 +44,15 @@ Crée le site dans Umami, copie son « Website ID » et colle-le dans `umamiWebs
 Pour savoir d’où viennent tes visiteurs, ajoute une étiquette à tes liens partagés :
 `https://ton-site.pages.dev/?utm_source=linkedin&utm_campaign=nom-du-post`
 
-## Mettre en ligne (une seule fois)
+## Mettre en ligne
 
-1. Sur GitHub, crée un nouveau dépôt (par exemple `elisee-ressources`), puis « Add file » > « Upload files » et dépose tout le contenu de ce dossier.
-2. Sur Cloudflare : Workers & Pages > Create > Pages > Connect to Git, et choisis ton dépôt.
-3. Réglages de build : preset « Astro », commande `npm run build`, dossier de sortie `dist`. Si on te demande une version de Node, mets `22`.
-4. Lance le déploiement. Ton site est en ligne sur une adresse en `.pages.dev`.
-5. Reporte cette adresse dans `astro.config.mjs` (ligne `site:`).
+Le site est en ligne sur Cloudflare Workers : https://elisee-ressources.elisee.workers.dev
+
+Pour publier une nouvelle version : `npm run build` puis `npx wrangler deploy` (avec ton jeton Cloudflare). Les réglages sont dans `wrangler.jsonc`.
+
+Le dépôt GitHub n’est pas relié à Cloudflare : un changement sur GitHub ne met pas le site à jour tout seul. Pour l’automatiser, relie le dépôt dans Cloudflare (Workers & Pages > ton projet > Settings > Builds).
+
+Si tu passes sur ton propre domaine, mets-le aussi dans `astro.config.mjs` (ligne `site:`).
 
 ## Voir le site sur ton ordinateur (facultatif)
 

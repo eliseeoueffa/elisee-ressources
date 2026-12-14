@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Remplace par ton adresse Cloudflare une fois le site en ligne
-// (par exemple https://elisee-ressources.pages.dev).
+// Adresse du site en ligne (Cloudflare Workers). Remplace-la si tu passes sur ton propre domaine
 export default defineConfig({
-  site: 'https://elisee-ressources.pages.dev',
+  site: 'https://elisee-ressources.elisee.workers.dev',
 });

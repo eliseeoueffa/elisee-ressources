@@ -151,8 +151,8 @@ export const tools = [
 // VERIFY: add school, degree level and years where you want them shown.
 export const education = [
   { kind: 'Degree', title: 'Energy Engineering & Sustainable Development', org: '', year: '' },
+  { kind: 'Fintech', title: 'Fintech Payment Product Management', org: 'ProductDive', year: '' },
   { kind: 'Product', title: 'Product Management', org: 'Digital Valley', year: '' },
-  { kind: 'Product', title: 'ProductDive', org: '', year: '' },
   { kind: 'AI', title: 'AI Career Essentials', org: 'ALX', year: '' },
   { kind: 'Startups', title: 'Founder Academy', org: '', year: '' },
   { kind: 'Startups', title: 'Talent 4 Startups', org: '', year: '' },

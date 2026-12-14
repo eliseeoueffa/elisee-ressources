@@ -132,8 +132,8 @@ Copy is in section 4.
 | Type | Title | Organization / year |
 |---|---|---|
 | Degree | Energy Engineering & Sustainable Development | ➕ school, level (BSc/MSc), years |
+| Fintech | Fintech Payment Product Management | ProductDive ✅ ➕ year |
 | Product | Product Management | Digital Valley ➕ year |
-| Product | ProductDive | ➕ program name, year |
 | AI | AI Career Essentials | ALX ➕ year |
 | Startups | Founder Academy | ➕ organizer, year |
 | Startups | Talent 4 Startups | ➕ organizer, year |

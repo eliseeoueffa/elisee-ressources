@@ -3,6 +3,10 @@
 
 export const site = {
   name: 'Elisée Ouéffa',
+  // Affiché en très grand en bas à gauche (deux mots, un par ligne).
+  role: 'Product Manager',
+  // Les mots du bandeau qui défile sous la présentation.
+  topics: ['Product management', 'QA', 'Positionnement', 'Distribution', 'Croissance', 'Agents IA', 'Skills gratuits'],
   description:
     'Les ressources d’Elisée Ouéffa, Product Manager avec un passé d’ingénieure QA : des skills et des outils gratuits, partagés en chemin.',
 

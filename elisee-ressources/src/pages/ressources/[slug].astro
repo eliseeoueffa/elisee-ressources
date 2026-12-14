@@ -9,47 +9,50 @@ export async function getStaticPaths() {
 }
 const { r } = Astro.props;
 const d = r.data;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base title={d.title} description={d.card}>
-  <div class="wrap detail">
-    <article class="detail__main">
-      <nav aria-label="Fil d’Ariane" class="crumbs">
-        <a href="/#ressources">Ressources</a><span aria-hidden="true">/</span><span>{d.type}s</span>
-      </nav>
+  <header class="panel detail-head">
+    <div class="detail-head__top">
+      <a class="back" href="/#ressources">← Toutes les ressources</a>
+      <span class="tag">{d.type} gratuit</span>
+    </div>
+    <h1>{d.title}</h1>
+    <p class="byline"><img src="/elisee.jpg" alt="" width="36" height="36" /><span>Partagé par <strong>Elisée Ouéffa</strong></span></p>
+    <p class="detail-head__lead">{d.intro}</p>
+    <a class="btn" href="#recevoir">Recevoir la ressource</a>
+  </header>
 
-      <header class="detail__head">
-        <span class="tag">{d.type} gratuit</span>
-        <h1>{d.title}</h1>
-        <p class="byline"><img src="/elisee.jpg" alt="" width="44" height="44" /><span>Partagé par <strong>Elisée Ouéffa</strong></span></p>
-        <p class="lead">{d.intro}</p>
-      </header>
+  {d.benefits.length > 0 && (
+    <section class="panel panel--num" aria-labelledby="obtiens">
+      <h2 class="panel__title" id="obtiens">Ce que tu obtiens</h2>
+      <div class="panel__body">
+        <ul class="rows rows--check">
+          {d.benefits.map((b) => (
+            <li><span class="rows__n" aria-hidden="true">✓</span><span>{b}</span></li>
+          ))}
+        </ul>
+        {d.note && <p class="note"><strong>À savoir :</strong> {d.note}</p>}
+      </div>
+    </section>
+  )}
 
-      {d.benefits.length > 0 && (
-        <section class="stack">
-          <h2>Ce que tu obtiens</h2>
-          <ul class="checks">
-            {d.benefits.map((b) => (
-              <li>
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-          {d.note && <p class="note"><strong>À savoir :</strong> {d.note}</p>}
-        </section>
-      )}
+  {d.steps.length > 0 && (
+    <section class="panel panel--num" aria-labelledby="utiliser">
+      <h2 class="panel__title" id="utiliser">Comment l’utiliser</h2>
+      <div class="panel__body">
+        <ol class="rows">
+          {d.steps.map((s, i) => (
+            <li><span class="rows__n">Étape {pad(i + 1)}</span><span>{s}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
-      {d.steps.length > 0 && (
-        <section class="stack">
-          <h2>Comment l’utiliser</h2>
-          <ol class="steps">
-            {d.steps.map((s, i) => (
-              <li><span class="steps__n">{i + 1}</span><span>{s}</span></li>
-            ))}
-          </ol>
-        </section>
-      )}
-
+  <section class="panel panel--num" aria-labelledby="exemple">
+    <h2 class="panel__title" id="exemple">{d.example ? 'Exemple' : 'Livraison'}</h2>
+    <div class="panel__body">
       <div class="example">
         {d.example && (
           <>
@@ -60,19 +63,15 @@ const d = r.data;
         )}
         <p class="example__foot">{d.delivery}</p>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <aside class="detail__side">
-      <div class="form-card">
-        <h2>Reçois la ressource</h2>
-        <p class="muted">Gratuit. Envoyé automatiquement dans ta boîte mail.</p>
-        <KitForm formId={d.kitFormId} variant="resource" event={`Recevoir : ${r.id}`} buttonLabel="Recevoir la ressource" />
-        <p class="muted small">En t’inscrivant, tu reçois aussi mes prochaines ressources. Désinscription en un clic.</p>
-      </div>
-      <a class="more" href="/#ressources">
-        <span class="muted small">Autres ressources</span>
-        <span class="more__title">Voir toutes les ressources d’Elisée</span>
-      </a>
-    </aside>
-  </div>
+  <section id="recevoir" class="panel panel--num" aria-labelledby="titre-recevoir">
+    <h2 class="panel__title" id="titre-recevoir">Reçois la ressource</h2>
+    <div class="panel__body">
+      <p class="muted">Gratuit. Envoyé automatiquement dans ta boîte mail.</p>
+      <KitForm formId={d.kitFormId} variant="resource" event={`Recevoir : ${r.id}`} buttonLabel="Recevoir la ressource" />
+      <p class="muted small">En t’inscrivant, tu reçois aussi mes prochaines ressources. Désinscription en un clic.</p>
+    </div>
+  </section>
 </Base>

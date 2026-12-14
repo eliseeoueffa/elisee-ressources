@@ -16,7 +16,7 @@ export const hero = {
 
 export const about = [
   'I started in software quality assurance. Testing products taught me how they break, and how often the cause sits upstream: an unclear problem, a fuzzy decision, a missing edge case.',
-  'So I moved upstream. As a Product Manager in fintech and AI, I learned to turn customer problems into decisions a team can build and a business can measure.',
+  'So I moved upstream. As a Product Manager in fintech, I learned to turn customer problems into decisions a team can build and a business can measure.',
   'Today I co-found Lixali Studio and build Itaja. I work across the whole lifecycle: spotting the opportunity, shaping the product, launching it, positioning it, distributing it and making it pay.',
   'My QA background still shows. I ask “what happens when this fails?” early, and I care about the details that make a product trustworthy, especially where money moves.',
 ];
@@ -66,14 +66,6 @@ export const projects: Project[] = [
     role: 'Product Manager', // VERIFY: scope and period
   },
   {
-    id: 'vacai',
-    name: 'VacAI',
-    kind: 'AI product · Waga',
-    status: '', // VERIFY: add a status (live, discontinued…) once confirmed
-    summary: 'An AI-powered product developed at Waga.', // VERIFY: one sentence on what it does and for whom
-    role: 'Product Manager',
-  },
-  {
     id: 'daloura',
     name: 'Daloura',
     kind: 'Beauty tech',
@@ -88,15 +80,16 @@ export const projects: Project[] = [
     id: 'biga',
     name: 'BIGA',
     kind: 'Personal AI OS',
-    status: 'Concept · Exploration',
-    summary: 'A personal AI operating system to help people run their personal and professional lives in one place.',
-    role: 'Product exploration: problem framing and concept',
+    status: 'Works on WhatsApp & Telegram',
+    summary:
+      'A personal AI operating system that helps people run their personal and professional lives. It works where they already talk: on WhatsApp and Telegram.',
+    role: 'Builder: concept, product and first version', // VERIFY
   },
 ];
 
 export type Job = { company: string; place?: string; title: string; period?: string; scope: string };
 
-// Reverse chronological order. VERIFY: dates and order of Waga, Mollet and TAMA Studio.
+// Reverse chronological order. VERIFY: dates and order of BIGA, Mollet and TAMA Studio.
 export const experience: Job[] = [
   {
     company: 'Lixali Studio',
@@ -105,10 +98,10 @@ export const experience: Job[] = [
     scope: 'Product strategy and growth for the studio’s products, starting with Itaja.',
   },
   {
-    company: 'Waga',
-    title: 'Product Manager',
+    company: 'BIGA',
+    title: 'Builder', // VERIFY: your exact title and dates
     period: '',
-    scope: 'Product management on VacAI, an AI-powered product.',
+    scope: 'A personal AI operating system that works on WhatsApp and Telegram, to help people manage their personal and professional lives.',
   },
   {
     company: 'Mollet (now Koelo)',

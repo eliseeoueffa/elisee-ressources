@@ -13,7 +13,7 @@ What I checked online (14 Dec 2026):
 - **Itaja:** the checkout (`checkout.getitaja.com`) and the payment pages (`pay.getitaja.com`) are live. Payment pages say *"Secure payment, collected by Itaja on behalf of the seller. Your receipt is sent by email."* They are available in French and English.
 - **Daloura:** live web app at `daloura.elisee.workers.dev`. You add a hairstyle, take a selfie and see the look on your face. Your circle votes and you keep a journal of your hairstyles. The first try is free and you don't need an account to start.
 
-I could not check LinkedIn, Mollet/Koelo, Waga/VacAI, TAMA Studio or MassKode from this session.
+I could not check LinkedIn, Mollet/Koelo, BIGA, TAMA Studio or MassKode from this session.
 
 ---
 
@@ -98,7 +98,7 @@ Copy is in section 5.
 
 > I started in software quality assurance. Testing products taught me how they break, and how often the cause sits upstream: an unclear problem, a fuzzy decision, a missing edge case.
 >
-> So I moved upstream. As a Product Manager in fintech and AI, I learned to turn customer problems into decisions a team can build and a business can measure.
+> So I moved upstream. As a Product Manager in fintech, I learned to turn customer problems into decisions a team can build and a business can measure.
 >
 > Today I co-found Lixali Studio and build Itaja. I work across the whole lifecycle: spotting the opportunity, shaping the product, launching it, positioning it, distributing it and making it pay.
 >
@@ -155,17 +155,19 @@ Topics: Product leadership · Fintech & monetization · Product growth · AI pro
 
 ## 4. Experience descriptions
 
-Reverse chronological. ⚠️ Confirm the order of Waga, Mollet and TAMA Studio, and add every date.
+Reverse chronological. ⚠️ Confirm the order of BIGA, Mollet and TAMA Studio, and add every date.
 
 **Lixali Studio — Co-founder, Product & Growth** · ➕ start date – Present
 
 - *On the site:* Product strategy and growth for the studio's products, starting with Itaja.
 - ➕ *Add:* team size, products shipped (MakiSend is also published under lixalistudio.tech; add it if it belongs to the studio), and one or two outcomes.
 
-**Waga — Product Manager** · ➕ dates
+**BIGA — Builder** · ➕ dates ⚠️ *exact title*
 
-- *On the site:* Product management on VacAI, an AI-powered product.
-- ➕ *Add:* what VacAI does and for whom, your scope (discovery, roadmap, launch…), and one result.
+- *On the site:* A personal AI operating system that works on WhatsApp and Telegram, to help people manage their personal and professional lives.
+- ➕ *Add:* number of users or testers, what it automates, what you learned.
+
+*Waga / VacAI was removed from the site at your request.*
 
 **Mollet (now Koelo) — Product Manager** · ➕ dates
 
@@ -225,12 +227,6 @@ For example: *Led the redesign of the onboarding flow so that new users could fu
 - **My role:** Product Manager ✅ ➕ scope
 - ➕ **Problem, decisions, execution, outcomes:** to write with you. They are not on the site to avoid inventing them.
 
-### VacAI — AI product at Waga
-
-- **Status:** not shown until confirmed ⚠️
-- **On the site:** An AI-powered product developed at Waga. Role: Product Manager.
-- ➕ One sentence on what VacAI does and for whom. Without it, this card is the weakest on the page. If you cannot share details, consider removing the card and keeping only the Waga experience line.
-
 ### Daloura — Beauty tech
 
 - **Status:** Live web app · Early version ✅ (online at a workers.dev address)
@@ -241,9 +237,10 @@ For example: *Led the redesign of the onboarding flow so that new users could fu
 
 ### BIGA — Personal AI operating system
 
-- **Status:** Concept · Exploration ✅ (presented as a concept, not a launched product)
-- **On the site:** A personal AI operating system to help people run their personal and professional lives in one place. Role: problem framing and concept.
-- ➕ *Optional:* one sentence on the insight that started it.
+- **Status:** Works on WhatsApp & Telegram ✅ (you confirmed this)
+- **On the site:** A personal AI operating system that helps people run their personal and professional lives. It works where they already talk: on WhatsApp and Telegram.
+- **My role:** Builder: concept, product and first version ⚠️
+- ➕ *Optional:* the insight that started it, and first usage signals (users, messages handled).
 
 ---
 
@@ -303,10 +300,9 @@ Collect these in priority order. Even one real number in the Itaja card will cha
 Before you share the site:
 
 - [ ] Confirm the dates and the order of every role. Add the dates in `experience` (`src/content/portfolio.ts`).
-- [ ] Confirm the exact titles at Waga, Mollet, TAMA Studio and MassKode.
+- [ ] Confirm the exact titles at BIGA, Mollet, TAMA Studio and MassKode.
 - [ ] Itaja: confirm the stage and add 2–3 real metrics and 2 strategic decisions.
 - [ ] Itaja: add a real screenshot to `public/projects/` and reference it.
-- [ ] VacAI: add one factual sentence, or remove the card.
 - [ ] Mollet/Koelo: confirm the rebrand wording.
 - [ ] Daloura: confirm your role, and move it to a custom domain before you promote it.
 - [ ] Education: add schools, organizers and years.
@@ -337,5 +333,4 @@ Before you share the site:
 - "Strategist" in the title.
 - Generic claims ("passionate about…").
 - Any invented metric or date.
-- Presenting BIGA as a launched product.
-- A status for VacAI that I could not confirm.
+- Any status I could not confirm.

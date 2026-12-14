@@ -1,0 +1,4 @@
+# Fichiers générés : ne pas committer
+node_modules/
+dist/
+.astro/

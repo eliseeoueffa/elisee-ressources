@@ -5,16 +5,23 @@ import { site } from '../config';
 interface Props {
   title?: string;
   description?: string;
+  lang?: 'en' | 'fr';
 }
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Ressources`;
+const { title, description = site.description, lang = 'en' } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.fullName} — Product Builder`;
 const home = import.meta.env.BASE_URL;
-const [firstName, ...lastName] = site.name.split(' ');
-const [role1, ...role2] = site.role.split(' ');
+const nameLines = site.fullName.split(' ');
+const roleLines = site.role.split(' ');
 const isHome = !title;
+const nav = [
+  { href: `${home}#work`, label: 'Work' },
+  { href: `${home}#about`, label: 'About' },
+  { href: `${home}#experience`, label: 'Experience' },
+  { href: `${home}#resources`, label: 'Resources' },
+];
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,42 +30,64 @@ const isHome = !title;
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/elisee.jpg', Astro.site)} />
+    <meta name="theme-color" content="#E9EFE8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
     {site.umamiWebsiteId && (
       <script defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiWebsiteId}></script>
     )}
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
+    <a class="skip" href="#contenu">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
 
-    {/* Le nom géant à gauche : sur l’accueil, c’est le titre de la page. */}
     {isHome ? (
-      <h1 class="giant giant--name"><span>{firstName}</span><span>{lastName.join(' ')}</span></h1>
+      <h1 class="giant giant--name">{nameLines.map((w) => <span>{w}</span>)}<span class="visually-hidden">, {site.role}</span></h1>
     ) : (
-      <a class="giant giant--name" href={home} aria-label={`${site.name}, retour à l’accueil`}>
-        <span>{firstName}</span><span>{lastName.join(' ')}</span>
+      <a class="giant giant--name" href={home} aria-label={`${site.fullName}, home`}>
+        {nameLines.map((w) => <span>{w}</span>)}
       </a>
     )}
-    <p class="giant giant--role" aria-hidden="true"><span>{role1}</span><span>{role2.join(' ')}</span></p>
+    <p class="giant giant--role" aria-hidden="true">{roleLines.map((w) => <span>{w}</span>)}</p>
 
     <figure class="photo">
-      <img src="/elisee.jpg" alt="Portrait d’Elisée Ouéffa" width="720" height="850" />
+      <img src="/elisee.jpg" alt={`Portrait of ${site.fullName}`} width="720" height="850" />
     </figure>
+
+    <nav class="topnav" aria-label="Main">
+      <div class="topnav__links">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </div>
+      <a class="btn btn--accent btn--sm" href={`${home}#contact`} data-umami-event="Nav: Let's talk">Let’s talk</a>
+    </nav>
 
     <main id="contenu" class="column">
       <slot />
     </main>
 
     <footer class="site-footer">
-      <span>© {new Date().getFullYear()} {site.name}</span>
-      <nav aria-label="Réseaux">
+      <span>© {new Date().getFullYear()} {site.fullName}</span>
+      <div class="site-footer__links">
         <a href={site.links.linkedin}>LinkedIn</a>
         <a href={site.links.instagram}>Instagram</a>
         {site.links.substack && <a href={site.links.substack}>Substack</a>}
-      </nav>
+      </div>
     </footer>
+
+    <script>
+      // Subtle reveal of cards as they enter the screen (skipped if the visitor prefers less motion).
+      const panels = document.querySelectorAll<HTMLElement>('.panel');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        panels.forEach((p) => {
+          if (p.getBoundingClientRect().top > innerHeight) { p.classList.add('reveal'); io.observe(p); }
+        });
+      }
+    </script>
   </body>
 </html>

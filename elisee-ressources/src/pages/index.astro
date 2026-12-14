@@ -3,35 +3,37 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KitForm from '../components/KitForm.astro';
 import { site } from '../config';
+import { hero, about, featured, projects, experience, expertise, tools, education, contact } from '../content/portfolio';
 
 const ressources = (await getCollection('ressources', ({ data }) => data.published))
   .sort((a, b) => a.data.order - b.data.order);
-const types = [...new Set(ressources.map((r) => r.data.type))];
-const plural = (t: string) => (t.endsWith('s') ? t : `${t}s`);
-const pad = (n: number) => String(n).padStart(2, '0');
-const reseaux = [
+const channels = [
+  site.email && { label: site.email, href: `mailto:${site.email}` },
   { label: 'LinkedIn', href: site.links.linkedin },
-  { label: 'Instagram', href: site.links.instagram },
   { label: 'Substack', href: site.links.substack },
-].filter((l) => l.href);
+  { label: 'Instagram', href: site.links.instagram },
+].filter(Boolean) as { label: string; href: string }[];
 ---
 <Base>
-  <section class="panel intro" aria-label="Présentation">
+  <!-- HERO -->
+  <section class="panel intro" aria-label="Introduction">
     <div class="intro__top">
       <img src="/elisee.jpg" alt="" width="124" height="124" />
       <div class="intro__who">
-        <p class="intro__name">{site.name}<br />{site.role}</p>
-        <div class="intro__links">
-          <a href="#ressources">Voir les ressources</a>
-          <a href="#newsletter">Recevoir les prochaines</a>
-        </div>
+        <p class="intro__name">{site.fullName}<br /><span class="muted">Co-founder, Lixali Studio</span></p>
+        <p class="intro__meta">{hero.location}</p>
       </div>
-      <span class="intro__badge">Ressources gratuites</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span>{hero.availability}</span>
     </div>
-    <p class="intro__statement">
-      Ce que je crée, ce que j’utilise, je le partage. Des skills et des outils gratuits pour apprendre,
-      t’organiser et faire grandir un produit.
-    </p>
+    <div class="intro__text">
+      <p class="eyebrow">{hero.headline} — {hero.tagline}</p>
+      <p class="intro__statement">{hero.statement}</p>
+      <p class="intro__lead">{hero.intro}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--accent" href="#work" data-umami-event="Hero: See my work">See selected work</a>
+      <a class="btn btn--ghost" href="#contact" data-umami-event="Hero: Let's talk">Let’s talk</a>
+    </div>
   </section>
 
   <div class="panel marquee" aria-hidden="true">
@@ -41,92 +43,160 @@ const reseaux = [
     </div>
   </div>
 
-  <section class="panel panel--num" aria-labelledby="a-propos">
-    <h2 class="panel__title" id="a-propos">À propos</h2>
+  <!-- SELECTED WORK -->
+  <section id="work" class="panel panel--num" aria-labelledby="t-work">
+    <h2 class="panel__title" id="t-work">Selected work</h2>
     <div class="panel__body">
-      <p>
-        Je suis Elisée Ouéffa, Product Manager avec un passé d’ingénieure QA… mais pas que. Je réfléchis
-        aussi à la façon dont un produit se positionne, trouve ses utilisateurs, se distribue et grandit.
-      </p>
-      <p>J’apprends en continu, je teste beaucoup, et je partage ici ce qui me sert en chemin.</p>
+      <p>Products I have built, managed or explored, with an honest status for each.</p>
     </div>
-  </section>
 
-  <section id="ressources" class="panel panel--num" aria-labelledby="titre-ressources">
-    <h2 class="panel__title" id="titre-ressources">Les ressources</h2>
-    <div class="panel__body">
-      <p>Tu entres ton email, la ressource arrive dans ta boîte.</p>
-      {types.length > 1 && (
-        <div class="filters" role="group" aria-label="Filtrer les ressources">
-          <button type="button" class="pill" aria-pressed="true" data-filter="all">Tout</button>
-          {types.map((t) => (
-            <button type="button" class="pill" aria-pressed="false" data-filter={t}>{plural(t)}</button>
-          ))}
-        </div>
-      )}
-    </div>
-    <ul class="items" style="grid-column: 1 / -1">
-      {ressources.map((r, i) => (
-        <li class="item" data-type={r.data.type}>
-          <div class="item__visual" aria-hidden="true">
-            <small>{r.data.type} · Gratuit</small>
-            <b>{pad(i + 1)}</b>
+    <article class="case" aria-labelledby="t-itaja">
+      <div class="case__visual" aria-hidden="true">
+        <small>{featured.kind}</small>
+        <b>{featured.name}</b>
+        <span class="case__flow"><i>Buyer</i><i>Checkout</i><i>Seller</i></span>
+      </div>
+      <div class="case__head">
+        <p class="tagline"><span class="dot" aria-hidden="true"></span>Featured · {featured.status}</p>
+        <h3 id="t-itaja">{featured.name}: getting paid across African and international markets</h3>
+        <p class="case__summary">{featured.summary}</p>
+      </div>
+      <dl class="case__grid">
+        <div><dt>Context</dt><dd>{featured.context}</dd></div>
+        <div><dt>Problem</dt><dd>{featured.problem}</dd></div>
+        <div><dt>My role</dt><dd>{featured.role}</dd></div>
+        {featured.execution && (
+          <div>
+            <dt>Built so far</dt>
+            <dd><ul class="ticks">{featured.execution.map((e) => <li>{e}</li>)}</ul></dd>
           </div>
+        )}
+      </dl>
+    </article>
+
+    <ul class="items">
+      {projects.map((p) => (
+        <li class="item">
+          {p.image ? (
+            <img class="item__shot" src={p.image.src} alt={p.image.alt} width="480" height="800" loading="lazy" />
+          ) : (
+            <div class="item__visual" aria-hidden="true">
+              <small>{p.kind}</small>
+              <b>{p.name.split(' ')[0]}</b>
+            </div>
+          )}
           <div class="item__body">
-            <h3>{r.data.title}</h3>
-            <p>{r.data.card}</p>
-            <a class="btn" href={`/ressources/${r.id}/`} data-umami-event={`Voir : ${r.id}`}>Recevoir gratuitement</a>
+            <p class="tagline">{p.status ? `${p.kind} · ${p.status}` : p.kind}</p>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <p class="item__role"><span>Role</span> {p.role}</p>
+            {p.link && <a class="arrow-link" href={p.link.href} data-umami-event={`Project: ${p.id}`}>{p.link.label}</a>}
           </div>
         </li>
       ))}
-      <li class="item item--soon">
-        <div class="item__visual" aria-hidden="true">
-          <small>Bientôt</small>
-          <b>+</b>
-        </div>
-        <div class="item__body">
-          <h3>D’autres ressources arrivent</h3>
-          <p>Inscris-toi pour les recevoir dès leur sortie.</p>
-          <a class="arrow-link" href="#newsletter">M’avertir</a>
-        </div>
-      </li>
     </ul>
   </section>
 
-  <section id="me-suivre" class="panel panel--num" aria-labelledby="titre-suivre">
-    <h2 class="panel__title" id="titre-suivre">Me suivre</h2>
+  <!-- ABOUT -->
+  <section id="about" class="panel panel--num" aria-labelledby="t-about">
+    <h2 class="panel__title" id="t-about">About</h2>
+    <div class="panel__body prose">
+      <p class="prose__lead">From testing products to building them.</p>
+      {about.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="panel panel--num" aria-labelledby="t-exp">
+    <h2 class="panel__title" id="t-exp">Experience</h2>
+    <ol class="panel__body jobs">
+      {experience.map((j) => (
+        <li class="job">
+          <p class="job__company">{j.company}</p>
+          <div class="job__detail">
+            <p class="job__title">{j.title}{j.period && <span class="muted"> · {j.period}</span>}</p>
+            <p class="muted">{j.scope}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="panel panel--num" aria-labelledby="t-skills">
+    <h2 class="panel__title" id="t-skills">Expertise</h2>
+    <div class="panel__body skills">
+      {expertise.map((e) => (
+        <div class="skill">
+          <h3>{e.title}</h3>
+          <ul>{e.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="panel panel--num" aria-labelledby="t-tools">
+    <h2 class="panel__title" id="t-tools">Tools</h2>
+    <div class="panel__body tools">
+      {tools.map((g) => (
+        <div class="tools__row">
+          <p class="muted">{g.group}</p>
+          <ul class="chips">{g.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="panel panel--num" aria-labelledby="t-edu">
+    <h2 class="panel__title" id="t-edu">Education</h2>
+    <ul class="panel__body jobs">
+      {education.map((e) => (
+        <li class="job">
+          <p class="job__company">{e.kind}</p>
+          <div class="job__detail">
+            <p class="job__title">{e.title}</p>
+            {(e.org || e.year) && <p class="muted">{[e.org, e.year].filter(Boolean).join(' · ')}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- FREE RESOURCES (in French) -->
+  <section id="resources" class="panel panel--num" aria-labelledby="t-res">
+    <h2 class="panel__title" id="t-res">Free resources</h2>
     <div class="panel__body">
-      <p>
-        Je partage aussi au quotidien mes apprentissages, mes tests et ce que je découvre au fil de mes
-        projets.
-      </p>
-      <ul class="big-links">
-        {reseaux.map((l) => (
-          <li><a href={l.href} data-umami-event={`Réseau : ${l.label}`}>{l.label}</a></li>
+      <p>I share the AI skills and tools I use, for free. <span class="muted">In French.</span></p>
+      <ul class="res" lang="fr">
+        {ressources.map((r) => (
+          <li>
+            <a href={`/ressources/${r.id}/`} data-umami-event={`Voir : ${r.id}`}>
+              <span class="tagline">{r.data.type} · Gratuit</span>
+              <span class="res__title">{r.data.title}</span>
+            </a>
+          </li>
         ))}
+      </ul>
+      <div lang="fr">
+        <KitForm formId={site.kitNewsletterFormId} variant="newsletter" event="Newsletter" buttonLabel="Je m’inscris" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="panel panel--num panel--dark" aria-labelledby="t-contact">
+    <h2 class="panel__title" id="t-contact">Let’s talk</h2>
+    <div class="panel__body">
+      <p class="contact__statement">{contact.statement}</p>
+      <ul class="chips chips--dark">{contact.topics.map((t) => <li>{t}</li>)}</ul>
+      <div class="actions">
+        <a class="btn btn--accent" href={site.links.linkedin} data-umami-event="Contact: LinkedIn">Message me on LinkedIn</a>
+      </div>
+      <ul class="big-links">
+        {channels.map((c) => <li><a href={c.href} data-umami-event={`Contact: ${c.label}`}>{c.label}</a></li>)}
       </ul>
     </div>
   </section>
-
-  <section id="newsletter" class="panel panel--num" aria-labelledby="titre-newsletter">
-    <h2 class="panel__title" id="titre-newsletter">Newsletter</h2>
-    <div class="panel__body">
-      <p>Reçois mes prochaines ressources dès qu’elles sortent. Pas de spam, désinscription en un clic.</p>
-      <KitForm formId={site.kitNewsletterFormId} variant="newsletter" event="Newsletter" buttonLabel="Je m’inscris" />
-    </div>
-  </section>
 </Base>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('.item[data-type]');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      items.forEach((c) => {
-        c.hidden = f !== 'all' && c.dataset.type !== f;
-      });
-    });
-  });
-</script>

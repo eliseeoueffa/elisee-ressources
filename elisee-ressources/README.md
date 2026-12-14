@@ -4,10 +4,13 @@ Site construit avec Astro, hébergé gratuitement sur Cloudflare Pages.
 
 ## Les fichiers que tu modifies
 
-Tu n’as besoin de toucher qu’à deux endroits :
+Tu n’as besoin de toucher qu’à trois endroits :
 
-- `src/config.ts` : tes liens (LinkedIn, Instagram, Substack), l’identifiant du formulaire Kit de la newsletter et l’identifiant Umami.
+- `src/config.ts` : ton nom, ton titre, ton email public, tes liens (LinkedIn, Instagram, Substack), l’identifiant du formulaire Kit de la newsletter et l’identifiant Umami.
+- `src/content/portfolio.ts` : tous les textes du portfolio (en anglais) : présentation, projets, expériences, compétences, outils, formation, contact. Les lignes marquées `VERIFY` sont à confirmer.
 - `src/content/ressources/` : un fichier par ressource.
+
+La stratégie du portfolio et la liste de ce qu’il reste à compléter sont dans `docs/PORTFOLIO-STRATEGY.md`.
 
 Ta photo est `public/elisee.jpg`. Pour la changer, remplace ce fichier par une autre photo du même nom.
 

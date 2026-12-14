@@ -3,12 +3,17 @@
 
 export const site = {
   name: 'Elisée Ouéffa',
+  // Full name, shown in very large type at the top left.
+  fullName: 'Elisée Ouéffa Codja',
   // Affiché en très grand en bas à gauche (deux mots, un par ligne).
-  role: 'Product Manager',
+  role: 'Product Builder',
   // Les mots du bandeau qui défile sous la présentation.
-  topics: ['Product management', 'QA', 'Positionnement', 'Distribution', 'Croissance', 'Agents IA', 'Skills gratuits'],
+  topics: ['Product strategy', 'Fintech', 'Monetization', 'Go-to-market', 'Growth', 'AI products', 'Mobile Money', 'Quality'],
   description:
-    'Les ressources d’Elisée Ouéffa, Product Manager avec un passé d’ingénieure QA : des skills et des outils gratuits, partagés en chemin.',
+    'Elisée Ouéffa, Product Builder and co-founder at Lixali Studio. Product strategy, fintech, growth and AI, from Francophone West Africa to international markets.',
+
+  // Public email shown in the contact section. Leave empty to hide it.
+  email: '',
 
   links: {
     linkedin: 'https://www.linkedin.com/in/eliseeoueffacodja',

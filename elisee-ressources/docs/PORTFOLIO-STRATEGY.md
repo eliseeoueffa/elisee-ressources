@@ -135,8 +135,8 @@ Copy is in section 4.
 | Fintech | Fintech Payment Product Management | ProductDive ✅ ➕ year |
 | Product | Product Management | Digital Valley ➕ year |
 | AI | AI Career Essentials | ALX ➕ year |
-| Startups | Founder Academy | ➕ organizer, year |
-| Startups | Talent 4 Startups | ➕ organizer, year |
+
+*Founder Academy and Talent 4 Startups were removed from the site at your request.*
 
 ### 07 — Free resources
 

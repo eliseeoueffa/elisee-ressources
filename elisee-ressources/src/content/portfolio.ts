@@ -154,8 +154,6 @@ export const education = [
   { kind: 'Fintech', title: 'Fintech Payment Product Management', org: 'ProductDive', year: '' },
   { kind: 'Product', title: 'Product Management', org: 'Digital Valley', year: '' },
   { kind: 'AI', title: 'AI Career Essentials', org: 'ALX', year: '' },
-  { kind: 'Startups', title: 'Founder Academy', org: '', year: '' },
-  { kind: 'Startups', title: 'Talent 4 Startups', org: '', year: '' },
 ];
 
 export const contact = {

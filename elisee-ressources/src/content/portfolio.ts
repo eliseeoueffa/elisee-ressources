@@ -74,7 +74,6 @@ export const projects: Project[] = [
       'Try a hairstyle on your own face before going to the salon. Upload a selfie, preview the look, let your circle vote and keep a journal of your hairstyles.',
     role: 'Product exploration: concept and first version', // VERIFY
     image: { src: '/projects/daloura.jpg', alt: 'Daloura home screen on mobile: “See yourself before you change”' },
-    link: { href: 'https://daloura.elisee.workers.dev/', label: 'Try Daloura' },
   },
   {
     id: 'biga',

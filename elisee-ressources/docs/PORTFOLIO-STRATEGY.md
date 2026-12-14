@@ -233,6 +233,7 @@ For example: *Led the redesign of the onboarding flow so that new users could fu
 - **On the site:** Try a hairstyle on your own face before going to the salon. Upload a selfie, preview the look, let your circle vote and keep a journal of your hairstyles. ✅
 - **My role:** Product exploration: concept and first version ⚠️
 - **Visual:** a real screenshot of the Daloura home screen is on the site ✅
+- **Link:** removed from the site at your request.
 - ➕ *Add:* a custom domain before you promote it, plus first usage signals (number of tries or votes).
 
 ### BIGA — Personal AI operating system
@@ -262,7 +263,6 @@ Collect these in priority order. Even one real number in the Itaja card will cha
 |---|---|---|
 | Top nav (always visible) | **Let's talk** | Contact at any moment |
 | Hero | **See selected work** / Let's talk | Move visitors to the evidence first |
-| Daloura card | Try Daloura | Show a live product |
 | Free resources | Resource links + newsletter | Keep a relationship with people who are not ready to talk yet |
 | Closing card | **Message me on LinkedIn**, then email, Substack, Instagram | Main conversion |
 

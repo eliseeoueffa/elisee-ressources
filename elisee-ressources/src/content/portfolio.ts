@@ -119,7 +119,7 @@ export const experience: Job[] = [
     company: 'MassKode',
     title: 'QA Engineer & Consultant',
     period: '',
-    scope: 'Software quality assurance, test strategy and QA consulting.',
+    scope: 'QA engineering and consulting for companies based in Europe and the United States.',
   },
 ];
 

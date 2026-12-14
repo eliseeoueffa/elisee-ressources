@@ -180,10 +180,10 @@ Reverse chronological. ⚠️ Confirm the order of BIGA, Mollet and TAMA Studio,
 - *On the site:* Product and marketing work across the studio's projects.
 - ➕ *Add:* which projects, and what you changed.
 
-**MassKode — QA Engineer & Consultant** · ➕ dates, exact title
+**MassKode — QA Engineer & Consultant** · ➕ dates ✅ *title confirmed*
 
-- *On the site:* Software quality assurance, test strategy and QA consulting.
-- ➕ *Add:* clients or industries (if you may name them), automation you set up, quality improvements.
+- *On the site:* QA engineering and consulting for companies based in Europe and the United States. ✅
+- ➕ *Add:* industries (if you may name them), automation you set up, quality improvements.
 
 **Template for each "contribution / outcome" line**
 
@@ -300,7 +300,7 @@ Collect these in priority order. Even one real number in the Itaja card will cha
 Before you share the site:
 
 - [ ] Confirm the dates and the order of every role. Add the dates in `experience` (`src/content/portfolio.ts`).
-- [ ] Confirm the exact titles at BIGA, Mollet, TAMA Studio and MassKode.
+- [ ] Confirm the exact titles at BIGA, Mollet and TAMA Studio.
 - [ ] Itaja: confirm the stage and add 2–3 real metrics and 2 strategic decisions.
 - [ ] Itaja: add a real screenshot to `public/projects/` and reference it.
 - [ ] Mollet/Koelo: confirm the rebrand wording.
